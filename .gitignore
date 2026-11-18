@@ -1,0 +1,36 @@
+# Sensitive credentials & config (MicroSD)
+settings.txt
+**/settings.txt
+*.key
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+venv/
+ENV/
+
+# Local server media & piper binaries
+local_server/piper/
+local_server/last_capture.jpg
+*.wav
+*.pcm
+*.mp3
+*.onnx
+
+# Arduino / PlatformIO / Build artifacts
+build/
+.pio/
+*.bin
+*.elf
+*.hex
+
+# IDE and OS files
+.idea/
+.vscode/
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
