@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Schema Cablaggio Smart Glasses</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-6 font-sans">
+  <div class="max-w-5xl mx-auto space-y-6">
+
+    <!-- Header & Alert -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm">
+      <div class="flex items-center space-x-3 mb-2">
+        <span class="text-2xl">👓</span>
+        <h1 class="text-xl font-bold tracking-tight text-[var(--foreground)]">Schema Cablaggio: Occhiali Smart AI (ESP32-S3)</h1>
+      </div>
+      <p class="text-[var(--muted-foreground)] text-sm mb-4">
+        Collegamento filo per filo su breadboard con alimentazione diretta via cavo USB.
+      </p>
+
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-start space-x-3">
+        <span class="text-amber-500 text-xl font-bold">⚠️</span>
+        <div class="text-xs text-amber-200 space-y-1">
+          <p class="font-semibold text-amber-400">REGOLA VITALE SULL'ALIMENTAZIONE:</p>
+          <p>La linea <strong>3.3V</strong> e la linea <strong>5.0V</strong> NON devono toccarsi mai. L'amplificatore riceve 5V direttamente dal pin 5V dell'ESP32; tutto il resto è alimentato a 3.3V.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual SVG Diagram -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 shadow-sm overflow-x-auto">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-4">Mappa Visiva Interattiva</h2>
+      
+      <svg viewBox="0 0 940 520" class="w-full h-auto select-none rounded-lg bg-[var(--background)]/50 p-2">
+        <defs>
+          <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+          </filter>
+        </defs>
+
+        <!-- ESP32-S3 Box -->
+        <g id="esp32" transform="translate(320, 110)">
+          <rect width="300" height="300" rx="16" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" filter="url(#shadow)"/>
+          <rect x="110" y="-12" width="80" height="24" rx="4" fill="#64748b"/>
+          <text x="150" y="4" text-anchor="middle" font-size="12" fill="#e2e8f0" font-weight="bold">USB-C (5V In)</text>
+          
+          <rect x="75" y="30" width="150" height="60" rx="8" fill="#0f172a" stroke="#475569"/>
+          <text x="150" y="58" text-anchor="middle" font-size="14" fill="#38bdf8" font-weight="bold">ESP32-S3-N16R8</text>
+          <text x="150" y="78" text-anchor="middle" font-size="11" fill="#94a3b8">16MB Flash • 8MB PSRAM</text>
+
+          <!-- Left Side Pins -->
+          <circle cx="20" cy="120" r="7" fill="#ef4444"/>
+          <text x="35" y="125" font-size="13" font-weight="bold" fill="#f87171">5V (VBUS)</text>
+
+          <circle cx="20" cy="160" r="7" fill="#f97316"/>
+          <text x="35" y="165" font-size="13" font-weight="bold" fill="#fb923c">3V3</text>
+
+          <circle cx="20" cy="200" r="7" fill="#64748b"/>
+          <text x="35" y="205" font-size="13" font-weight="bold" fill="#cbd5e1">GND</text>
+
+          <circle cx="20" cy="245" r="7" fill="#06b6d4"/>
+          <text x="35" y="250" font-size="13" font-weight="bold" fill="#67e8f9">GPIO 21 (Touch)</text>
+
+          <!-- Right Side Pins -->
+          <circle cx="280" cy="120" r="7" fill="#eab308"/>
+          <text x="265" y="125" text-anchor="end" font-size="13" font-weight="bold" fill="#facc15">GPIO 1 (BCLK)</text>
+
+          <circle cx="280" cy="160" r="7" fill="#22c55e"/>
+          <text x="265" y="165" text-anchor="end" font-size="13" font-weight="bold" fill="#4ade80">GPIO 2 (WS/LRC)</text>
+
+          <circle cx="280" cy="200" r="7" fill="#3b82f6"/>
+          <text x="265" y="205" text-anchor="end" font-size="13" font-weight="bold" fill="#60a5fa">GPIO 42 (Data In)</text>
+
+          <circle cx="280" cy="245" r="7" fill="#a855f7"/>
+          <text x="265" y="250" text-anchor="end" font-size="13" font-weight="bold" fill="#c084fc">GPIO 41 (Data Out)</text>
+        </g>
+
+        <!-- MAX98357A (Top Right) -->
+        <g id="amp" transform="translate(680, 40)">
+          <rect width="230" height="190" rx="12" fill="#1e1e2e" stroke="#a855f7" stroke-width="2" filter="url(#shadow)"/>
+          <text x="115" y="28" text-anchor="middle" font-size="13" fill="#c084fc" font-weight="bold">MAX98357A (Amp I2S)</text>
+
+          <circle cx="25" cy="55" r="6" fill="#ef4444"/>
+          <text x="40" y="60" font-size="12" fill="#cbd5e1">VIN (a 5V)</text>
+
+          <circle cx="25" cy="80" r="6" fill="#64748b"/>
+          <text x="40" y="85" font-size="12" fill="#cbd5e1">GND & GAIN (a GND)</text>
+
+          <circle cx="25" cy="105" r="6" fill="#eab308"/>
+          <text x="40" y="110" font-size="12" fill="#cbd5e1">BCLK (da GPIO 1)</text>
+
+          <circle cx="25" cy="130" r="6" fill="#22c55e"/>
+          <text x="40" y="135" font-size="12" fill="#cbd5e1">LRC (da GPIO 2)</text>
+
+          <circle cx="25" cy="155" r="6" fill="#a855f7"/>
+          <text x="40" y="160" font-size="12" fill="#cbd5e1">DIN (da GPIO 41)</text>
+
+          <!-- Transducer OUT terminals -->
+          <circle cx="205" cy="85" r="6" fill="#f43f5e"/>
+          <text x="195" y="90" text-anchor="end" font-size="11" fill="#f43f5e">OUT+</text>
+
+          <circle cx="205" cy="120" r="6" fill="#94a3b8"/>
+          <text x="195" y="125" text-anchor="end" font-size="11" fill="#cbd5e1">OUT-</text>
+        </g>
+
+        <!-- Bone Transducer (Far Right) -->
+        <g id="transducer" transform="translate(800, 260)">
+          <circle cx="50" cy="50" r="42" fill="#18181b" stroke="#71717a" stroke-width="3" filter="url(#shadow)"/>
+          <circle cx="50" cy="50" r="30" fill="#27272a"/>
+          <text x="50" y="47" text-anchor="middle" font-size="10" fill="#a1a1aa" font-weight="bold">TRASDUTTORE</text>
+          <text x="50" y="60" text-anchor="middle" font-size="9" fill="#71717a">A CONDUZIONE</text>
+          <text x="50" y="70" text-anchor="middle" font-size="9" fill="#71717a">OSSEA</text>
+
+          <circle cx="25" cy="20" r="4" fill="#f43f5e"/>
+          <circle cx="75" cy="20" r="4" fill="#94a3b8"/>
+        </g>
+
+        <!-- INMP441 Microphone (Bottom Left / Center) -->
+        <g id="mic" transform="translate(680, 300)">
+          <rect width="230" height="190" rx="12" fill="#1e1e2e" stroke="#3b82f6" stroke-width="2" filter="url(#shadow)"/>
+          <text x="115" y="28" text-anchor="middle" font-size="13" fill="#60a5fa" font-weight="bold">INMP441 (Microfono I2S)</text>
+
+          <circle cx="25" cy="55" r="6" fill="#f97316"/>
+          <text x="40" y="60" font-size="12" fill="#cbd5e1">VDD (a 3.3V)</text>
+
+          <circle cx="25" cy="80" r="6" fill="#64748b"/>
+          <text x="40" y="85" font-size="12" fill="#cbd5e1">GND & L/R (a GND)</text>
+
+          <circle cx="25" cy="105" r="6" fill="#3b82f6"/>
+          <text x="40" y="110" font-size="12" fill="#cbd5e1">SD (a GPIO 42)</text>
+
+          <circle cx="25" cy="130" r="6" fill="#eab308"/>
+          <text x="40" y="135" font-size="12" fill="#cbd5e1">SCK (da GPIO 1)</text>
+
+          <circle cx="25" cy="155" r="6" fill="#22c55e"/>
+          <text x="40" y="160" font-size="12" fill="#cbd5e1">WS (da GPIO 2)</text>
+        </g>
+
+        <!-- TTP223 Touch Button (Bottom Left) -->
+        <g id="touch" transform="translate(30, 270)">
+          <rect width="210" height="150" rx="12" fill="#1e1e2e" stroke="#06b6d4" stroke-width="2" filter="url(#shadow)"/>
+          <text x="105" y="28" text-anchor="middle" font-size="13" fill="#67e8f9" font-weight="bold">TTP223 (Touch Sensor)</text>
+
+          <circle cx="185" cy="55" r="6" fill="#f97316"/>
+          <text x="170" y="60" text-anchor="end" font-size="12" fill="#cbd5e1">VCC (a 3.3V)</text>
+
+          <circle cx="185" cy="85" r="6" fill="#64748b"/>
+          <text x="170" y="90" text-anchor="end" font-size="12" fill="#cbd5e1">GND (a GND)</text>
+
+          <circle cx="185" cy="115" r="6" fill="#06b6d4"/>
+          <text x="170" y="120" text-anchor="end" font-size="12" fill="#cbd5e1">OUT (a GPIO 21)</text>
+
+          <rect x="30" y="55" width="60" height="60" rx="30" fill="#dc2626" opacity="0.8"/>
+          <text x="60" y="90" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold">TOUCH</text>
+        </g>
+
+        <!-- ============ WIRES ============ -->
+
+        <!-- Wire 5V -> MAX98357A VIN (Red) -->
+        <path d="M 340 230 C 310 180, 640 40, 705 95" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 3"/>
+
+        <!-- Wire 3V3 -> TTP223 & Breadboard (Orange) -->
+        <path d="M 340 270 C 260 270, 250 325, 215 325" fill="none" stroke="#f97316" stroke-width="3"/>
+        <path d="M 340 270 C 450 310, 600 355, 705 355" fill="none" stroke="#f97316" stroke-width="3"/>
+
+        <!-- Wire GPIO 21 -> TTP223 OUT (Cyan) -->
+        <path d="M 340 355 C 270 355, 270 385, 215 385" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+
+        <!-- Wire GPIO 1 (BCLK) -> Amp BCLK & Mic SCK (Yellow) -->
+        <path d="M 600 230 C 640 230, 640 145, 705 145" fill="none" stroke="#eab308" stroke-width="2.5"/>
+        <path d="M 600 230 C 630 230, 640 430, 705 430" fill="none" stroke="#eab308" stroke-width="2.5"/>
+
+        <!-- Wire GPIO 2 (WS) -> Amp LRC & Mic WS (Green) -->
+        <path d="M 600 270 C 650 270, 650 170, 705 170" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+        <path d="M 600 270 C 640 270, 640 455, 705 455" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+
+        <!-- Wire GPIO 42 (Data In) -> Mic SD (Blue) -->
+        <path d="M 600 310 C 650 310, 660 405, 705 405" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+
+        <!-- Wire GPIO 41 (Data Out) -> Amp DIN (Purple) -->
+        <path d="M 600 355 C 660 355, 660 195, 705 195" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+
+        <!-- Transducer Wires (OUT+ and OUT-) -->
+        <path d="M 885 125 C 910 125, 910 240, 825 280" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+        <path d="M 885 160 C 910 160, 920 250, 875 280" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+
+      </svg>
+    </div>
+
+    <!-- Step by Step Wire-by-Wire Instructions -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Group 1: Audio OUT -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-purple-400 flex items-center space-x-2">
+          <span>🔊</span> <span>1. Amplificatore (MAX98357A) e Trasduttore</span>
+        </h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)]">
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-red-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>VIN:</strong> Va con un cavo volante <u>DIRETTO al pin 5V</u> dell'ESP32 (non alla linea 3.3V!).</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-slate-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>GND & GAIN:</strong> Entrambi i pin vanno a massa (GND).</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-yellow-400 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>BCLK:</strong> Va a <strong>GPIO 1</strong> dell'ESP32.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-green-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>LRC:</strong> Va a <strong>GPIO 2</strong> dell'ESP32.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-purple-400 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>DIN:</strong> Va a <strong>GPIO 41</strong> dell'ESP32.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-pink-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>OUT+ & OUT-:</strong> Saldati direttamente ai due pad del trasduttore osseo (nessuno dei due va a massa!).</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Group 2: Audio IN & Touch -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-sky-400 flex items-center space-x-2">
+          <span>🎙️</span> <span>2. Microfono (INMP441) e Touch (TTP223)</span>
+        </h3>
+        <ul class="text-xs space-y-2 text-[var(--muted-foreground)]">
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-orange-400 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>VDD (Mic) & VCC (Touch):</strong> Vanno entrambi alla linea <strong>3V3</strong> dell'ESP32.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-slate-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>GND & L/R (Mic) & GND (Touch):</strong> Tutti collegati a GND.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-yellow-400 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>SCK (Mic):</strong> Va a <strong>GPIO 1</strong> (condiviso con BCLK dell'amplificatore).</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-green-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>WS (Mic):</strong> Va a <strong>GPIO 2</strong> (condiviso con LRC dell'amplificatore).</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-blue-500 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>SD (Mic):</strong> Va a <strong>GPIO 42</strong> dell'ESP32.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="w-3 h-3 rounded-full bg-cyan-400 mr-2 mt-0.5 shrink-0"></span>
+            <span><strong>OUT (Touch):</strong> Va a <strong>GPIO 21</strong> dell'ESP32.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</body>
+</html>
